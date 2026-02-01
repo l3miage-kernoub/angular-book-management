@@ -1,0 +1,32 @@
+<div class="app-container">
+  <header>
+    <h1>📚 Book Management System</h1>
+    <button class="btn-add" (click)="showAddForm()">+ Add New Book</button>
+  </header>
+
+  <main>
+    <aside>
+      <app-book-filter
+        [categories]="categories()"
+        [(selectedCategories)]="selectedCategory">
+      </app-book-filter>
+    </aside>
+
+    <section class="content">
+      @if (showForm()) {
+        <app-book-form
+          [bookToEdit]="bookToEdit()"
+          (onSave)="handleSave($event)"
+          (onCancel)="handleCancel()">
+        </app-book-form>
+      }
+
+      <app-book-list
+        [books]="books()"
+        [selectedCategory]="selectedCategory()"
+        (onEditBook)="handleEdit($event)"
+        (onDeleteBook)="handleDelete($event)">
+      </app-book-list>
+    </section>
+  </main>
+</div>

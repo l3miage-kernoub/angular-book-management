@@ -1,0 +1,17 @@
+<div class="filter-container">
+  <h3>Filter by Category</h3>
+  <div class="filter-buttons">
+    <button 
+      [class.active]="selectedCategories() === 'all'"
+      (click)="selectCategory('all')">
+      All Books
+    </button>
+    @for (category of categories(); track category) {
+      <button 
+        [class.active]="selectedCategories() === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    }
+  </div>
+</div>

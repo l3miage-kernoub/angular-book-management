@@ -1,0 +1,17 @@
+<div class="book-list">
+  <h2>Books ({{ filteredBooks().length }})</h2>
+  
+  @if (filteredBooks().length === 0) {
+    <p class="empty-message">No books found in this category.</p>
+  } @else {
+    <div class="books-grid">
+      @for (book of filteredBooks(); track book.id) {
+        <app-book-item
+          [book]="book"
+          (onEdit)="handleEdit($event)"
+          (onDelete)="handleDelete($event)">
+        </app-book-item>
+      }
+    </div>
+  }
+</div>
